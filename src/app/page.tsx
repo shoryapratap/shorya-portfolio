@@ -1,147 +1,176 @@
-import Image from "next/image";
-import profileImg from "../../public/profile.png";
 import Navbar from "@/components/Navbar";
 import GitHubModule from "@/components/GitHubModule";
 import LeetCodeModule from "@/components/LeetCodeModule";
+import CapabilitiesRow from "@/components/CapabilitiesRow";
+import PinnedProjects from "@/components/PinnedProjects";
+import ProjectShowcaseContainer from "@/components/ProjectShowcaseContainer";
 import TechStackModule from "@/components/TechStackModule";
-import ProjectCaseStudy from "@/components/ProjectCaseStudy";
 import Footer from "@/components/Footer";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
 export default function Home() {
   return (
-    <main className="min-h-screen text-[#b5b3ad] font-sans selection:bg-[#D2FF2A] selection:text-[#1c1b19]">
-      {/* TOP TRANSPARENT BORDERLESS NAVBAR */}
+    <>
       <Navbar />
 
-      {/* 01. HERO SECTION */}
-      <section
-        id="hero"
-        className="min-h-screen w-full max-w-7xl mx-auto px-6 py-6 lg:py-12 flex flex-col justify-between"
-      >
-        {/* Asymmetrical Split Grid with MS Paint Architectural Stepped Borders */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end pt-12 lg:pt-16 pb-0">
-          {/* Left Column: Monolithic Typography & Content (7 Cols) */}
-          <div className="lg:col-span-7 flex flex-col items-start space-y-8">
-            <div className="flex items-center gap-4 relative">
-              {/* Left Vertical Annotation */}
-              <span className="text-[10px] font-mono tracking-widest uppercase text-[#a3a3a3] [writing-mode:vertical-lr] rotate-180 select-none">
-                DATA ANALYST
-              </span>
+      <main id="top">
+        {/* 01. HERO — Prism refraction WebGL shader + studio portrait + entrance choreography */}
+        <section className="hero hero--split" data-enter="" aria-labelledby="hero-h">
+          <div className="wrap">
+            <div className="hero-text grid hero-split">
+              <div className="hero-copy span-6">
+                <p className="hero-notice">
+                  <strong>Data Analyst</strong> &amp; Systems Engineer
+                </p>
 
-              {/* Main Title in Gued Font with Outlined Middle Name */}
-              <h1 className="font-gued text-5xl sm:text-7xl lg:text-8xl font-bold tracking-tight text-[#ffffff] leading-[0.92]">
-                Shorya <br />
-                <span className="text-transparent [-webkit-text-stroke:1px_#ffffff] opacity-90">Pratap</span> <br />
-                Rathore
-              </h1>
+                <h1 id="hero-h">Shorya Pratap Rathore</h1>
 
-              {/* Right Vertical Annotation */}
-              <span className="text-[10px] font-mono tracking-widest uppercase text-[#a3a3a3] [writing-mode:vertical-lr] select-none">
-                DATA & SYSTEMS SCIENTIST
-              </span>
-            </div>
+                <p className="t-lead">
+                  Transforms complex datasets and high-concurrency pipelines into predictive models and fast, legible interfaces.
+                </p>
 
-            {/* Stepped Border Box for Creative WHO AM I? Bio & Buttons */}
-            <div className="w-full flex flex-col items-start space-y-6 pl-6 lg:pl-8 pb-8 border-l border-b border-[#555450] rounded-bl-3xl">
-              {/* Creative WHO AM I? Title */}
-              <div className="flex items-center gap-3">
-                <span className="font-gued text-2xl sm:text-3xl font-extrabold text-[#ffffff] tracking-wide uppercase">
-                  WHO AM I<span className="text-[#D2FF2A]">?</span>
-                </span>
+                <div className="btn-row">
+                  <a className="btn btn--primary" href="mailto:shoryaprataprathore28@gmail.com">
+                    Email me
+                    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+                      <path className="m-arrow__stem" d="M1 6h8" />
+                      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+                    </svg>
+                  </a>
+                  <a className="btn btn--secondary" href="#projects">
+                    View case studies
+                  </a>
+                </div>
+
+                <dl className="hero-facts">
+                  <div>
+                    <dt>Systems shipped</dt>
+                    <dd>8 projects</dd>
+                  </div>
+                  <div>
+                    <dt>Concurrency</dt>
+                    <dd>10,000+ sockets</dd>
+                  </div>
+                  <div>
+                    <dt>Vision model</dt>
+                    <dd>98.4% ResNet-50</dd>
+                  </div>
+                </dl>
               </div>
 
-              <p className="text-base sm:text-lg text-[#b5b3ad] max-w-xl font-normal leading-relaxed">
-                I am a Data Analyst and Data Scientist dedicated to transforming complex datasets into actionable business intelligence, predictive models, and high-concurrency data pipelines.
-              </p>
-
-              <p className="text-sm text-[#a3a3a3] max-w-xl leading-relaxed">
-                Driven by mathematical rigor (SQL, Python, R, Machine Learning) and modern analytical engineering (Pandas, Scikit-Learn, Tableau, React 19), I bridge raw data complexity with intuitive, editorial decision-making interfaces.
-              </p>
-
-              <div className="flex flex-wrap items-center gap-4 pt-2">
-                <a
-                  href="/resume.pdf"
-                  download
-                  className="px-8 py-4 bg-transparent border border-[#ffffff] text-[#ffffff] font-medium text-sm tracking-wider uppercase hover:bg-[#ffffff] hover:text-[#0a0a0a] transition-all duration-200"
-                >
-                  Download Resume
-                </a>
-                <a
-                  href="#projects"
-                  className="px-8 py-4 border border-[#444340] text-[#b5b3ad] font-medium text-sm tracking-wider uppercase hover:border-[#D2FF2A] hover:text-[#D2FF2A] transition-all duration-200"
-                >
-                  View Case Studies
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Right Column: Editorial Portrait Container with Right & Bottom Stepped Border */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end items-end">
-            <div className="relative w-full max-w-md border-r border-b border-[#555450] p-0 rounded-br-3xl group">
-              <div className="relative w-full aspect-[3/4] overflow-hidden rounded-br-3xl">
-                <Image
-                  src={profileImg}
+              <div className="hero-visual hero__media span-6 start-7">
+                <img
+                  className="hero__portrait"
+                  src={`${basePath}/profile.webp`}
                   alt="Shorya Pratap Rathore"
-                  priority
-                  className="object-cover grayscale contrast-110 group-hover:grayscale-0 transition-all duration-500 w-full h-full"
+                  width={900}
+                  height={1350}
+                  fetchPriority="high"
                 />
+                <div className="ly-float">
+                  <div className="ly-float__row">
+                    <span className="ly-live">Active</span>
+                    <span className="mono">SQL · Python · Java</span>
+                  </div>
+                  <div className="ly-float__title">Data Science &amp; Systems</div>
+                </div>
               </div>
             </div>
           </div>
-        </div>
+        </section>
 
-      </section>
+        {/* 02. LIVE ENGINEERING TELEMETRY */}
+        <section
+          className="section"
+          id="metrics"
+          style={{ ["--h" as string]: 1, ["--hm" as string]: 2 }}
+        >
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Live coding telemetry</h2>
+              <p className="muted">
+                Repository activity and algorithmic problem solving across GitHub and LeetCode.
+              </p>
+            </div>
+            <div className="grid fill">
+              <GitHubModule />
+              <LeetCodeModule />
+            </div>
+          </div>
+        </section>
 
-      {/* 02. DATA & SKILLS GRID COMPONENT */}
-      <section
-        id="metrics"
-        className="w-full max-w-7xl mx-auto px-6 py-24 space-y-12"
-      >
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          <GitHubModule />
-          <LeetCodeModule />
-        </div>
+        {/* 03. SYSTEMS VERIFICATION & ARCHITECTURE */}
+        <section
+          className="section"
+          id="capabilities"
+          data-screen="free"
+          style={{ ["--h" as string]: 1, ["--hm" as string]: 2 }}
+        >
+          <div className="wrap">
+            <div className="section-head">
+              <h2>Pipeline checks and topology</h2>
+              <p className="muted">
+                Automated test suites paired with end-to-end analytics and warehouse connectivity.
+              </p>
+            </div>
+            <CapabilitiesRow />
+          </div>
+        </section>
 
+        {/* 03. FLAGSHIP CASE STUDIES — Pinned sticky scroll moment */}
+        <PinnedProjects />
+
+        {/* 04. ALL 8 PROJECTS INTERACTIVE WORKBENCH */}
+        <ProjectShowcaseContainer />
+
+        {/* 05. KINETIC STATEMENT — Inverse contrast with letters-assemble moment */}
+        <section
+          className="section ground-inverse"
+          id="approach"
+          data-screen="free"
+          data-moment="letters-assemble"
+          data-moment-opts='{"spread": 0.65, "pin": true}'
+          style={{ ["--h" as string]: 1 }}
+        >
+          <div className="wrap">
+            <h2 className="mo-la__type">Math, code, and clarity.</h2>
+            <p className="mo-la__sub">
+              From 250K-row PostgreSQL cohort pipelines and PyTorch vision classifiers to sub-2ms Java socket servers, every decision is backed by verifiable numbers.
+            </p>
+
+            <div className="grid approach-pillars">
+              <div className="approach-pillar span-4">
+                <span className="t-label muted">01 · Statistical Modeling</span>
+                <h3>Cohort &amp; Risk Analytics</h3>
+                <p>
+                  XGBoost attrition scoring, Cox survival analysis, and 100,000-path Monte Carlo Value-at-Risk simulations.
+                </p>
+              </div>
+              <div className="approach-pillar span-4">
+                <span className="t-label muted">02 · High-Concurrency Systems</span>
+                <h3>Low-Latency Backends</h3>
+                <p>
+                  Zero-dependency Java TCP thread pools and asynchronous FastAPI endpoints built for sub-15ms event loops.
+                </p>
+              </div>
+              <div className="approach-pillar span-4">
+                <span className="t-label muted">03 · Automated Warehousing</span>
+                <h3>Orchestrated ETL Flows</h3>
+                <p>
+                  Airflow DAGs, star-schema PostgreSQL warehouses, and Great Expectations validation gates at 50K records/sec.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* 06. CORE TECHNICAL STACK */}
         <TechStackModule />
-      </section>
+      </main>
 
-      {/* 03. PROJECT CASE STUDIES COMPONENT */}
-      <section
-        id="projects"
-        className="w-full max-w-7xl mx-auto px-6 py-24 border-t border-[#444340] space-y-12"
-      >
-
-        <div className="flex flex-col space-y-12">
-          {/* Project 1: Multithreaded Java Chat */}
-          <ProjectCaseStudy
-            title="Multithreaded Java Chat"
-            subtitle="High-concurrency TCP socket chat application built strictly for command-line interface execution."
-            mediaType="console"
-            githubUrl="https://github.com/shoryapratap/multithreaded-java-chat"
-            stack={["Java", "SQLite", "Multithreading"]}
-            problem="Existing basic socket chat templates fail under concurrent connections due to blocking thread bottlenecks and unmanaged state synchronization across client sessions."
-            architecture="Engineered a multithreaded TCP server using Java Socket API paired with a thread pool executor. Implemented thread-safe queue channels and SQLite persistence for real-time room broadcasting and message logging."
-            challenges="Managing deadlock risk during concurrent broadcast locks and ensuring atomic database writes across worker threads without blocking client heartbeat signals."
-          />
-
-          {/* Project 2: Plant Guard */}
-          <ProjectCaseStudy
-            title="Plant Guard"
-            subtitle="AI-powered plant disease diagnosis platform with real-time botanical analysis and remediation guidance."
-            mediaType="web"
-            githubUrl="https://github.com/shoryapratap/plant-guard"
-            liveUrl="https://plantguard.dev"
-            stack={["React 19", "Tailwind CSS", "FastAPI", "Google Gemini SDK"]}
-            problem="Agricultural disease identification is traditionally slow, leaving small-scale farmers without instant, actionable diagnostic reports or treatment protocols."
-            architecture="Constructed a React 19 frontend communicating with a FastAPI backend. Integrated the Google Gemini SDK for multimodal vision analysis, generating structured treatment JSON payloads in under 800ms."
-            challenges="Optimizing high-resolution image compression before payload transmission and implementing strict schema validation on AI model outputs to prevent hallucinated diagnostic data."
-          />
-        </div>
-      </section>
-
-      {/* 04. FOOTER & CONTACT COMPONENT */}
+      {/* 07. FOOTER & CONTACT */}
       <Footer />
-    </main>
+    </>
   );
 }

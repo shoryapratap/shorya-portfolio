@@ -1,51 +1,150 @@
+import React from "react";
+
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 export default function Footer() {
   return (
-    <footer
-      id="contact"
-      className="w-full max-w-7xl mx-auto px-6 py-20 border-t border-[#444340] flex flex-col items-center justify-center text-center space-y-8"
-    >
+    <>
+      <footer className="footer closing footer--dark ic-dark" id="contact">
+        <div className="wrap">
+          <div className="closing__cta close--type">
+            <div className="section-head">
+              <h2>Build reliable data systems together</h2>
+              <p className="muted">
+                Open to data analyst, ML engineering, and backend systems roles or technical collaborations.
+              </p>
+            </div>
+            <a
+              className="btn btn--primary btn--xl"
+              href="mailto:shoryaprataprathore28@gmail.com"
+            >
+              Email me
+            </a>
+          </div>
 
-      <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight max-w-2xl">
-        Let&apos;s Build Something Scalable Together
-      </h2>
+          <div className="closing__links">
+            <div className="grid">
+              <div className="span-4">
+                <a className="footer__mark" href="#top">
+                  Shorya Pratap Rathore
+                </a>
+                <p className="footer__lede muted" style={{ marginTop: "var(--s-3)" }}>
+                  Data analyst and systems engineer building predictive models and concurrent software.
+                </p>
+              </div>
 
-      {/* Exactly Three Clickable Elements */}
-      <div className="flex flex-wrap items-center justify-center gap-6 pt-4 font-mono text-sm">
-        {/* 1. Email link (mailto: action) */}
-        <a
-          href="mailto:shoryaprataprathore28@gmail.com"
-          className="px-6 py-3.5 border border-[#ffffff] text-white hover:bg-white hover:text-black transition-all rounded-full flex items-center gap-2"
-        >
-          <span>Email</span>
-          <span className="text-xs">✉</span>
+              <div className="footer__col span-2 start-6">
+                <h3>Sections</h3>
+                <ul>
+                  <li>
+                    <a href="#top">Overview</a>
+                  </li>
+                  <li>
+                    <a href="#metrics">Telemetry</a>
+                  </li>
+                  <li>
+                    <a href="#projects">Case studies</a>
+                  </li>
+                  <li>
+                    <a href="#archive">Workbench</a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="footer__col span-3">
+                <h3>Engineering</h3>
+                <ul>
+                  <li>
+                    <a href="#approach">Approach</a>
+                  </li>
+                  <li>
+                    <a href="#stack">Tech stack</a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://leetcode.com/u/shorya28/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LeetCode (@shorya28)
+                    </a>
+                  </li>
+                </ul>
+              </div>
+
+              <div className="footer__col span-2">
+                <h3>Connect</h3>
+                <ul>
+                  <li>
+                    <a href="mailto:shoryaprataprathore28@gmail.com">Direct email</a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://www.linkedin.com/in/shorya-pratap-rathore-720519352"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      LinkedIn
+                    </a>
+                  </li>
+                  <li>
+                    <a
+                      href="https://github.com/shoryapratap"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="footer__legal">
+              <span>© 2026 Shorya Pratap Rathore</span>
+              <span>Product names and logos are trademarks of their owners</span>
+              <div className="socials">
+                <a
+                  href="https://github.com/shoryapratap"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub profile"
+                >
+                  <img
+                    className="ic ic-16 ic-ink"
+                    src={`${basePath}/assets/icons/github.svg`}
+                    alt="GitHub"
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                  />
+                </a>
+                <a
+                  href="https://www.linkedin.com/in/shorya-pratap-rathore-720519352"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn profile"
+                >
+                  <img
+                    className="ic ic-16"
+                    src={`${basePath}/assets/icons/linkedin.svg`}
+                    alt="LinkedIn"
+                    width={16}
+                    height={16}
+                    loading="lazy"
+                  />
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </footer>
+
+      <nav className="actionbar" aria-label="Primary mobile actions">
+        <a className="btn btn--primary" href="mailto:shoryaprataprathore28@gmail.com">
+          Email me
         </a>
-
-        {/* 2. LinkedIn URL */}
-        <a
-          href="https://www.linkedin.com/in/shorya-pratap-rathore-720519352"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 py-3.5 border border-[#444340] text-[#b5b3ad] hover:border-[#38BDF8] hover:text-[#38BDF8] transition-all rounded-full flex items-center gap-2"
-        >
-          <span>LinkedIn</span>
-          <span className="text-xs">↗</span>
-        </a>
-
-        {/* 3. GitHub profile URL */}
-        <a
-          href="https://github.com/shoryapratap"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="px-6 py-3.5 border border-[#444340] text-[#b5b3ad] hover:border-[#D2FF2A] hover:text-[#D2FF2A] transition-all rounded-full flex items-center gap-2"
-        >
-          <span>GitHub</span>
-          <span className="text-xs">↗</span>
-        </a>
-      </div>
-
-      <div className="pt-8 text-xs font-mono text-[#a3a3a3]">
-        © 2026 Shorya Pratap Rathore. All rights reserved.
-      </div>
-    </footer>
+      </nav>
+    </>
   );
 }

@@ -2,39 +2,117 @@ import React from "react";
 
 export default function Navbar() {
   return (
-    <nav className="w-full max-w-7xl mx-auto px-6 pt-8 pb-4 flex items-center justify-between bg-transparent border-none text-[#b5b3ad] font-sans relative z-50">
-      {/* Developer Name on Left */}
-      <a
-        href="#hero"
-        className="font-gued text-xl sm:text-2xl font-bold tracking-tight text-white hover:text-[#D2FF2A] transition-colors"
-      >
-        Shorya Pratap Rathore
-      </a>
+    <header className="nav">
+      <div className="wrap nav__bar">
+        <a className="skip-link" href="#top">
+          Skip to content
+        </a>
 
-      {/* Navigation Links (Center) */}
-      <div className="hidden md:flex items-center gap-8 text-xs font-mono tracking-wider uppercase text-[#a3a3a3]">
-        <a href="#hero" className="hover:text-white transition-colors">
-          01 // About
+        <a className="nav__logo" href="#top">
+          Shorya Pratap Rathore
         </a>
-        <a href="#metrics" className="hover:text-white transition-colors">
-          02 // Stats
-        </a>
-        <a href="#projects" className="hover:text-white transition-colors">
-          03 // Work
-        </a>
-        <a href="#skills" className="hover:text-white transition-colors">
-          04 // Stack
-        </a>
+
+        <nav className="nav__links" aria-label="Main">
+          <div className="nav__item">
+            <a className="nav__link" href="#projects">
+              Work{" "}
+              <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
+                <path
+                  d="M3 4.5l3 3 3-3"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.5"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </a>
+            <div className="nav__menu">
+              <div className="wrap grid">
+                <div className="menu-col span-4">
+                  <p className="t-label">Flagship Case Studies</p>
+                  <a href="#projects">
+                    Multithreaded Java Chat Engine
+                    <span>10,000+ concurrent TCP sockets under 2ms</span>
+                  </a>
+                  <a href="#projects">
+                    Plant Guard AI Vision
+                    <span>98.4% CNN crop pathogen accuracy</span>
+                  </a>
+                </div>
+                <div className="menu-col span-4">
+                  <p className="t-label">Data &amp; Risk Systems</p>
+                  <a href="#archive">
+                    Customer Churn &amp; Retention
+                    <span>0.925 AUC-ROC XGBoost cohort model</span>
+                  </a>
+                  <a href="#archive">
+                    Real-Time Fraud Detector
+                    <span>12ms streaming anomaly detection</span>
+                  </a>
+                </div>
+                <div className="menu-col span-4">
+                  <p className="t-label">Explore</p>
+                  <a href="#archive">
+                    All 8 Projects Workbench
+                    <span>Inspect metrics, stack, and production snippets</span>
+                  </a>
+                  <a href="#approach">
+                    Engineering Approach
+                    <span>Mathematical rigor meets systems speed</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="nav__item">
+            <a className="nav__link" href="#metrics">
+              Telemetry
+            </a>
+          </div>
+          <div className="nav__item">
+            <a className="nav__link" href="#archive">
+              Projects
+            </a>
+          </div>
+          <div className="nav__item">
+            <a className="nav__link" href="#stack">
+              Stack
+            </a>
+          </div>
+        </nav>
+
+        <div className="nav__actions">
+          <a
+            className="nav__link"
+            href="https://github.com/shoryapratap"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            GitHub
+          </a>
+          <a className="btn btn--primary" href="mailto:shoryaprataprathore28@gmail.com">
+            Email me
+          </a>
+        </div>
+
+        <button
+          className="nav__toggle"
+          type="button"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+            <path
+              d="M2 5h14M2 13h14"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+            />
+          </svg>
+        </button>
       </div>
-
-      {/* Download Resume Button on Right */}
-      <a
-        href="/resume.pdf"
-        download
-        className="px-5 py-2.5 bg-transparent border border-white text-white font-mono text-xs uppercase tracking-wider hover:bg-white hover:text-black transition-all duration-200 rounded-full"
-      >
-        Download Resume
-      </a>
-    </nav>
+    </header>
   );
 }
