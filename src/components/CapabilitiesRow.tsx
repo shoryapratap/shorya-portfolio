@@ -19,7 +19,11 @@ const PIPELINE_DIAGRAM = JSON.stringify({
 export default function CapabilitiesRow() {
   return (
     <div className="grid fill">
-      <article className="card card--open m-nolift span-6">
+      <article
+        className="card card--open m-nolift span-6"
+        data-seq="card"
+        style={{ ["--seq-d" as string]: "90ms" }}
+      >
         <h3>Automated Model &amp; Pipeline Checks</h3>
         <p>
           Every classifier, SQL cohort transform, and socket worker runs deterministic validation before deployment.
@@ -121,17 +125,20 @@ export default function CapabilitiesRow() {
         </div>
       </article>
 
-      <article className="card card--open m-nolift span-6">
+      <article
+        className="card card--open m-nolift span-6"
+        data-seq="card"
+        style={{ ["--seq-d" as string]: "220ms" }}
+      >
         <h3>End-to-End Analytics Topology</h3>
         <p>
           Connecting warehouse ingestion, PyTorch inference, FastAPI services, and live decision interfaces.
         </p>
-        <div className="panel" data-dg-still="">
+        <div className="panel">
           <div
             className="dg"
             data-diagram={PIPELINE_DIAGRAM}
             data-icon-base={`${basePath}/assets/icons/`}
-            data-dg-still=""
           />
         </div>
       </article>

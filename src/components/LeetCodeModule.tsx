@@ -32,7 +32,11 @@ export default function LeetCodeModule() {
   const maxCat = Math.max(...stats.categories.map((c) => c.count), 1);
 
   return (
-    <article className="card m-nolift span-6 telemetry-card">
+    <article
+      className="card m-nolift span-6 telemetry-card"
+      data-seq="card"
+      style={{ ["--seq-d" as string]: "210ms" }}
+    >
       <div className="telemetry-card__head">
         <div className="telemetry-card__title">
           <svg
@@ -86,8 +90,13 @@ export default function LeetCodeModule() {
       </div>
 
       <div className="telemetry-bars">
-        {stats.categories.map((cat) => (
-          <div key={cat.name} className="telemetry-bar-row">
+        {stats.categories.map((cat, idx) => (
+          <div
+            key={cat.name}
+            className="telemetry-bar-row"
+            data-seq="bar"
+            style={{ ["--seq-d" as string]: `${300 + idx * 90}ms` }}
+          >
             <span>{cat.name}</span>
             <span className="mono muted">{cat.count} solved</span>
             <span className="telemetry-bar-track" aria-hidden="true">

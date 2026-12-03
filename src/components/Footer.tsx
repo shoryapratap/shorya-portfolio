@@ -8,21 +8,23 @@ export default function Footer() {
       <footer className="footer closing footer--dark ic-dark" id="contact">
         <div className="wrap">
           <div className="closing__cta close--type">
-            <div className="section-head">
+            <div className="section-head" data-seq="head">
               <h2>Build reliable data systems together</h2>
               <p className="muted">
                 Open to data analyst, ML engineering, and backend systems roles or technical collaborations.
               </p>
             </div>
             <a
-              className="btn btn--primary btn--xl"
+              className="btn btn--primary btn--xl cta-sheen"
+              data-seq="cta"
+              style={{ ["--seq-d" as string]: "130ms" }}
               href="mailto:shoryaprataprathore28@gmail.com"
             >
               Email me
             </a>
           </div>
 
-          <div className="closing__links">
+          <div className="closing__links" data-seq="card" style={{ ["--seq-d" as string]: "220ms" }}>
             <div className="grid">
               <div className="span-4">
                 <a className="footer__mark" href="#top">

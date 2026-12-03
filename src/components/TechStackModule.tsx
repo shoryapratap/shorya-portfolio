@@ -62,7 +62,7 @@ export default function TechStackModule() {
       style={{ ["--h" as string]: 1, ["--hm" as string]: 2 }}
     >
       <div className="wrap">
-        <div className="section-head">
+        <div className="section-head" data-seq="head">
           <h2>Technical stack and production tools</h2>
           <p className="muted">
             Selected for mathematical accuracy in data pipelines and deterministic latency in concurrent backends.
@@ -70,18 +70,28 @@ export default function TechStackModule() {
         </div>
 
         <div className="grid fill ic-dark">
-          {STACK_GROUPS.map((group) => (
-            <article key={group.title} className="card m-nolift span-3 stack-card">
+          {STACK_GROUPS.map((group, groupIdx) => (
+            <article
+              key={group.title}
+              className="card m-nolift span-3 stack-card"
+              data-seq="card"
+              style={{ ["--seq-d" as string]: `${80 + groupIdx * 85}ms` }}
+            >
               <h3>{group.title}</h3>
               <ul className="stack-tools">
-                {group.items.map((item) => {
+                {group.items.map((item, itemIdx) => {
                   const shapeClass = item.tall
                     ? "ic-tall"
                     : item.land
                       ? "ic-land"
                       : "";
                   return (
-                    <li key={item.name} className="stack-tool">
+                    <li
+                      key={item.name}
+                      className="stack-tool"
+                      data-seq="row"
+                      style={{ ["--seq-d" as string]: `${160 + groupIdx * 65 + itemIdx * 45}ms` }}
+                    >
                       <span className="ic-tile ic-tile--sm" aria-hidden="true">
                         <img
                           className={`ic ic-24 ${shapeClass}`.trim()}

@@ -41,7 +41,11 @@ export default function GitHubModule() {
   }, []);
 
   return (
-    <article className="card m-nolift span-6 telemetry-card ic-dark">
+    <article
+      className="card m-nolift span-6 telemetry-card ic-dark"
+      data-seq="card"
+      style={{ ["--seq-d" as string]: "90ms" }}
+    >
       <div className="telemetry-card__head">
         <div className="telemetry-card__title">
           <img
@@ -85,7 +89,7 @@ export default function GitHubModule() {
         </div>
       </div>
 
-      <div className="gh-chart-frame">
+      <div className="gh-chart-frame" data-seq="wipe" style={{ ["--seq-d" as string]: "260ms" }}>
         <img
           src="https://ghchart.rshah.org/250563/shoryapratap"
           alt="GitHub contribution heatmap for shoryapratap"

@@ -46,15 +46,21 @@ export default function Home() {
                 <dl className="hero-facts">
                   <div>
                     <dt>Systems shipped</dt>
-                    <dd>8 projects</dd>
+                    <dd>
+                      <span data-m-count="">8</span> projects
+                    </dd>
                   </div>
                   <div>
                     <dt>Concurrency</dt>
-                    <dd>10,000+ sockets</dd>
+                    <dd>
+                      <span data-m-count="">10,000</span>+ sockets
+                    </dd>
                   </div>
                   <div>
                     <dt>Vision model</dt>
-                    <dd>98.4% ResNet-50</dd>
+                    <dd>
+                      <span data-m-count="">98.4</span>% ResNet-50
+                    </dd>
                   </div>
                 </dl>
               </div>
@@ -87,7 +93,7 @@ export default function Home() {
           style={{ ["--h" as string]: 1, ["--hm" as string]: 2 }}
         >
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head" data-seq="head">
               <h2>Live coding telemetry</h2>
               <p className="muted">
                 Repository activity and algorithmic problem solving across GitHub and LeetCode.
@@ -108,7 +114,7 @@ export default function Home() {
           style={{ ["--h" as string]: 1, ["--hm" as string]: 2 }}
         >
           <div className="wrap">
-            <div className="section-head">
+            <div className="section-head" data-seq="head">
               <h2>Pipeline checks and topology</h2>
               <p className="muted">
                 Automated test suites paired with end-to-end analytics and warehouse connectivity.
@@ -135,26 +141,38 @@ export default function Home() {
         >
           <div className="wrap">
             <h2 className="mo-la__type">Math, code, and clarity.</h2>
-            <p className="mo-la__sub">
+            <p className="mo-la__sub" data-seq="approach-sub">
               From 250K-row PostgreSQL cohort pipelines and PyTorch vision classifiers to sub-2ms Java socket servers, every decision is backed by verifiable numbers.
             </p>
 
             <div className="grid approach-pillars">
-              <div className="approach-pillar span-4">
+              <div
+                className="approach-pillar span-4"
+                data-seq="approach-pillar"
+                style={{ ["--seq-d" as string]: "0ms" }}
+              >
                 <span className="t-label muted">01 · Statistical Modeling</span>
                 <h3>Cohort &amp; Risk Analytics</h3>
                 <p>
                   XGBoost attrition scoring, Cox survival analysis, and 100,000-path Monte Carlo Value-at-Risk simulations.
                 </p>
               </div>
-              <div className="approach-pillar span-4">
+              <div
+                className="approach-pillar span-4"
+                data-seq="approach-pillar"
+                style={{ ["--seq-d" as string]: "95ms" }}
+              >
                 <span className="t-label muted">02 · High-Concurrency Systems</span>
                 <h3>Low-Latency Backends</h3>
                 <p>
                   Zero-dependency Java TCP thread pools and asynchronous FastAPI endpoints built for sub-15ms event loops.
                 </p>
               </div>
-              <div className="approach-pillar span-4">
+              <div
+                className="approach-pillar span-4"
+                data-seq="approach-pillar"
+                style={{ ["--seq-d" as string]: "190ms" }}
+              >
                 <span className="t-label muted">03 · Automated Warehousing</span>
                 <h3>Orchestrated ETL Flows</h3>
                 <p>

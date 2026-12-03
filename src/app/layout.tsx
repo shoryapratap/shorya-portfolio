@@ -56,6 +56,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <meta name="site-kind" content="software" />
         <meta name="page-type" content="software" />
         <meta name="theme-color" content="#0f0f0f" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);`,
+          }}
+        />
         <link rel="icon" href={`${basePath}/favicon.svg`} type="image/svg+xml" />
         <link rel="stylesheet" href={`${basePath}/assets/system.css`} />
         <link rel="stylesheet" href={`${basePath}/assets/ui/cards.css`} />

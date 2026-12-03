@@ -113,6 +113,7 @@ export default function Navbar() {
           </svg>
         </button>
       </div>
+      <div className="nav__progress" aria-hidden="true" />
     </header>
   );
 }
